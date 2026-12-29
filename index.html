@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Udgam Boys PG | Boys PG in Ahmedabad near Silver Oak University</title>
+<meta name="description" content="Udgam Boys PG Ahmedabad. Triple and Four sharing AC Non-AC rooms, food 3 times daily, unlimited WiFi, laundry, bike parking, CCTV near Silver Oak University, Palladium Mall, Madhav Garden. Call 7861046706, 7600202203">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at 90% 0,#8a5700,transparent 35%),linear-gradient(160deg,#07142e,#0b2148)}
+nav{position:sticky;top:0;background:rgba(7,20,46,.92);padding:14px;display:flex;gap:14px;overflow:auto;z-index:5}nav a{color:#fff;text-decoration:none;font-weight:bold;white-space:nowrap}
+.wrap{max-width:1100px;margin:auto;padding:18px 18px 90px}.hero{padding:45px 0}.hero h1{font-size:clamp(38px,9vw,72px);color:#ffc233;margin:0}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;margin:14px 0;backdrop-filter:blur(8px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}h2{color:#ffc233;font-size:32px}
+.btn{display:inline-block;background:#ffc233;color:#07142e;padding:13px 18px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:0;cursor:pointer}
+.wa{background:#25d366;color:#fff}input,select,textarea{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;font-size:16px}
+img{width:100%;height:220px;object-fit:cover;border-radius:18px}.bed{display:inline-block;padding:11px 14px;border-radius:12px;margin:4px;cursor:pointer;background:#16a34a;font-weight:bold}.bed.full{background:#dc2626}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#07142e;padding:9px;text-align:center;z-index:6}.small{opacity:.85}
+</style></head><body>
+<nav><a href="#home">Home</a><a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#food">Food Menu</a><a href="#location">Location</a><a href="#enquiry">Enquiry</a><a href="#admin">Admin</a></nav>
+<div class="wrap">
+<section class="hero" id="home"><p>Ahmedabad, Gujarat</p><h1>UDGAM BOYS PG</h1>
+<h3>Your Home Away From Home – Comfortable, Secure & Convenient Student Living in Ahmedabad.</h3>
+<p>Looking for comfortable accommodation near Silver Oak University? Udgam Boys PG offers student-friendly rooms, unlimited Wi-Fi, daily meals, laundry facilities, bike parking, and CCTV security.</p>
+<img src="images/hero.jpg" alt="Udgam Boys PG">
+<a class="btn" href="#rooms">Explore Rooms</a><a class="btn" href="#enquiry">Check Availability</a>
+<a class="btn wa" target="_blank" href="https://api.whatsapp.com/send?phone=917861046706&text=Hello%20Udgam%20Boys%20PG%2C%20I%20would%20like%20to%20enquire%20about%20a%20room.%20Please%20share%20rent%20and%20availability.">WhatsApp 7861046706</a>
+<a class="btn wa" target="_blank" href="https://api.whatsapp.com/send?phone=917600202203&text=Hello%20Udgam%20Boys%20PG%2C%20I%20would%20like%20to%20enquire%20about%20a%20room.%20Please%20share%20rent%20and%20availability.">WhatsApp 7600202203</a></section>
+
+<section id="facilities"><h2>Facilities</h2><div class="grid" id="fac"></div></section>
+
+<section id="rooms"><h2>Rooms</h2>
+<select id="filter" onchange="drawRooms()"><option value="">All Rooms</option><option>Triple Sharing</option><option>Four Sharing</option><option>AC</option><option>Non-AC</option></select>
+<div class="grid" id="roomCards"></div></section>
+
+<section id="food"><h2>Food & Dining</h2><img src="images/dining.jpg" alt="Dining area">
+<p>Breakfast, Lunch and Dinner served daily.</p>
+<button class="btn" onclick="showMenu(1)">Week 1</button><button class="btn" onclick="showMenu(2)">Week 2</button>
+<div id="menu"></div><p class="small">Menu may be updated by management.</p></section>
+
+<section id="location"><h2>Stay Near Your College & City Essentials</h2>
+<div class="grid"><div class="card"><h3>Silver Oak University</h3></div><div class="card"><h3>Palladium Mall</h3></div><div class="card"><h3>Madhav Garden</h3></div></div>
+<p>Exact address: <span id="address">To be updated by owner</span></p>
+<a class="btn" target="_blank" href="https://www.google.com/maps/search/Udgam+Boys+PG+Ahmedabad">Open in Google Maps</a></section>
+
+<section id="enquiry"><h2>Room Enquiry / Book a Visit</h2><div class="card">
+<input id="name" placeholder="Full Name"><input id="mobile" placeholder="Mobile Number"><input id="college" placeholder="College / University">
+<select id="sharing"><option>Triple Sharing</option><option>Four Sharing</option></select>
+<select id="ac"><option>Non-AC</option><option>AC</option></select>
+<input id="date" type="date"><input id="duration" placeholder="Duration of Stay"><textarea id="msg" placeholder="Message"></textarea>
+<button class="btn wa" onclick="sendWA('917861046706')">WhatsApp 7861046706</button>
+<button class="btn wa" onclick="sendWA('917600202203')">WhatsApp 7600202203</button></div></section>
+
+<section id="admin"><h2>Owner Admin</h2><div class="card">
+<input id="pass" type="password" placeholder="Admin Password"><button class="btn" onclick="login()">Login</button>
+<div id="adminPanel" style="display:none">
+<h3 id="bedCount"></h3>
+<input id="searchRoom" placeholder="Search room number" oninput="drawBeds()">
+<select id="bedFilter" onchange="drawBeds()"><option value="">All Rooms</option><option value="free">Only Free Beds</option><option value="full">Only Full Rooms</option></select>
+<h3>Exact Free Beds</h3><div id="freeList"></div><div id="beds"></div>
+<button class="btn" onclick="logout()">Logout / Lock</button></div></div></section>
+
+<footer><h2>UDGAM BOYS PG</h2><p>Ahmedabad, Gujarat</p>
+<a class="btn" href="tel:+917861046706">Call 7861046706</a><a class="btn" href="tel:+917600202203">Call 7600202203</a></footer>
+</div>
+<div class="bottom"><a class="btn" href="tel:+917861046706">Call</a><a class="btn wa" target="_blank" href="https://api.whatsapp.com/send?phone=917861046706&text=Hello%20Udgam%20Boys%20PG%2C%20room%20enquiry">WhatsApp</a><a class="btn" href="#enquiry">Enquire</a></div>
+<script>
+const facilities=["AC & Non-AC Rooms","Triple & Four Sharing","Unlimited Wi-Fi","Food 3 Times Daily","Laundry Facility (4-5 Washing Machines)","Bike Parking","CCTV Security","Attached Bathroom & Toilet"];
+fac.innerHTML=facilities.map(x=>`<div class="card"><h3>${x}</h3></div>`).join("");
+const rooms=[["Triple Sharing","AC","images/triple.jpg"],["Triple Sharing","Non-AC","images/triple.jpg"],["Four Sharing","AC","images/four.jpg"],["Four Sharing","Non-AC","images/four.jpg"]];
+function drawRooms(){let f=filter.value;roomCards.innerHTML=rooms.filter(r=>!f||r.includes(f)).map(r=>`<div class="card"><img src="${r[2]}"><h3>${r[0]} ${r[1]}</h3><p>Attached Bathroom & Toilet</p><b>Contact Us for Current Rent & Availability</b><br><a class="btn wa" target="_blank" href="https://api.whatsapp.com/send?phone=917861046706&text=${encodeURIComponent('Hello Udgam Boys PG, I want '+r[0]+' '+r[1]+' room. Please share rent and availability.')}">Enquire on WhatsApp</a></div>`).join("")}
+drawRooms();
+const menus={1:[["Monday","Poha + Chai","Kathod + Dal + Rice + Roti","Dam Aloo + Roti + Jira Rice + Chas"],["Tuesday","Tosh + Chai","Green Veg + Dal + Rice + Roti","Dal Makhni + Rice + Chas"],["Wednesday","Sandwich + Dhokla + Chai","Green Veg + Dal + Rice + Roti","Idly + Sambhar"],["Thursday","Papdi + Chai","Kathod + Dal + Rice + Roti","Suki Bhaji + Puri + Dahi"],["Friday","Upma + Chai","Green Veg + Dal + Rice + Roti","Loki Kopta + Lemon Rice + Roti + Chas"],["Saturday","Rotli Vaghareli + Chai","Mix Veg. + Dal + Rice + Roti","Dugli Gathiya Sabji + Masala Rice + Roti + Chas"],["Sunday","Masala Chana + Chai","Paneer + Jira Rice + Dal Tadka + Roti + Chas","Off Day"]],
+2:[["Monday","Poha + Chai","Kathod + Dal + Rice + Roti","Rasawala Bataka ni Sabji + Bhakhri + Chas + Lemon Rice"],["Tuesday","Bhakhri + Chai + Chatni","Green Veg + Dal + Rice + Roti","Pav Bhaji + Pulav + Chas"],["Wednesday","Dhokla + Chai","Green Veg + Dal + Rice + Roti","Besan Gatha + Roti + Lemon Rice + Chas"],["Thursday","Biscuits + Chai","Green Veg + Roti + Salad","Green Veg + Dal + Rice + Roti + Chas"],["Friday","Bread Jam + Chai","Kathod + Dal + Rice + Roti","Sev Tameta Sabji + Paratha + Pulav + Chas"],["Saturday","Sev Mamra + Chai","Mix Veg. + Roti + Dal + Rice","Kepsokam Makai + Lemon Rice + Roti + Tikhi Chatni"],["Sunday","Thepla + Chai","Chole + Bhture + Chas","Off Day"]]};
+function showMenu(w){menu.innerHTML=menus[w].map(d=>`<div class="card"><b>${d[0]}</b><br>Breakfast: ${d[1]}<br>Lunch: ${d[2]}<br>Dinner: ${d[3]}</div>`).join("")}showMenu(1);
+function sendWA(num){let t=`Hello Udgam Boys PG, I would like to enquire about a room.\nName: ${name.value}\nMobile: ${mobile.value}\nCollege: ${college.value}\nRoom: ${sharing.value} ${ac.value}\nJoining Date: ${date.value}\nDuration: ${duration.value}\n${msg.value}`;window.open(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(t)}`,"_blank")}
+// Admin bed map: 35 rooms. Change sharing per room in roomConfig if needed.
+let roomConfig=JSON.parse(localStorage.getItem("udgamRoomConfig")||"null");
+if(!roomConfig){roomConfig={};for(let r=1;r<=35;r++)roomConfig[r]={sharing:3,ac:false}}
+let beds=JSON.parse(localStorage.getItem("udgamBeds2")||"null");
+if(!beds){beds=[];for(let r=1;r<=35;r++)for(let b of["A","B","C","D"].slice(0,roomConfig[r].sharing))beds.push({room:r,bed:b,free:true,name:""})}
+function save(){localStorage.setItem("udgamBeds2",JSON.stringify(beds));localStorage.setItem("udgamRoomConfig",JSON.stringify(roomConfig))}
+function drawBeds(){let free=beds.filter(x=>x.free);bedCount.textContent=`35 Rooms • Total Beds ${beds.length} • Free Beds ${free.length} • Occupied ${beds.length-free.length}`;
+freeList.innerHTML=free.length?free.map(x=>`<div class="card">Room ${x.room} - Bed ${x.bed} Free</div>`).join(""):"No free beds";
+let q=searchRoom.value.trim(),f=bedFilter.value,html="";
+for(let r=1;r<=35;r++){let rb=beds.filter(x=>x.room==r);if(q&&String(r)!==q)continue;if(f=="free"&&!rb.some(x=>x.free))continue;if(f=="full"&&rb.some(x=>x.free))continue;
+html+=`<div class="card"><b>Room ${r}</b> • ${roomConfig[r].sharing==3?"Triple":"Four"} Sharing • ${roomConfig[r].ac?"AC":"Non-AC"} • ${rb.filter(x=>x.free).length}/${rb.length} Free<br>`+
+rb.map(x=>{let i=beds.indexOf(x);return `<span class="bed ${x.free?"":"full"}" onclick="toggleBed(${i})">Bed ${x.bed} ${x.free?"Free":(x.name||"Occupied")}</span>`}).join("")+
+`<br><button class="btn" onclick="editRoom(${r})">Edit Room Type</button></div>`}
+document.getElementById("beds").innerHTML=html;save()}
+function toggleBed(i){if(beds[i].free){let n=prompt("Student name");if(n===null)return;beds[i].free=false;beds[i].name=n}else{if(!confirm("Make this bed free?"))return;beds[i].free=true;beds[i].name=""}drawBeds()}
+function editRoom(r){let s=prompt("Sharing type: 3 or 4",roomConfig[r].sharing);if(!["3","4"].includes(s))return;let a=confirm("AC room? OK = AC, Cancel = Non-AC");roomConfig[r]={sharing:+s,ac:a};
+beds=beds.filter(x=>x.room!=r);for(let b of["A","B","C","D"].slice(0,+s))beds.push({room:r,bed:b,free:true,name:""});beds.sort((x,y)=>x.room-y.room);drawBeds()}
+function login(){if(pass.value==="1242"){adminPanel.style.display="block";drawBeds()}else alert("Wrong password")}
+function logout(){adminPanel.style.display="none";pass.value=""}
+</script></body></html>
